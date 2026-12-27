@@ -70,6 +70,12 @@ Then add both servers to your AI app's MCP settings:
 }
 ```
 
+Block the browser tools that can reveal a password (see [Security](#security)). In Claude Code:
+
+```bash
+claude --disallowedTools "Bash,mcp__browser__browser_network_request,mcp__browser__browser_evaluate,mcp__browser__browser_run_code_unsafe"
+```
+
 And ask like this:
 
 > Get this month's receipt from GitHub.
@@ -93,7 +99,7 @@ Credentials are stored in your operating system's keychain. Authflew runs on you
 **What it does not prevent**
 
 - **An agent that can run commands as you.** A coding agent with shell access may be able to read the same keychain. Run it as a separate user or on a separate machine.
-- **An agent that can run JavaScript on the page.** A script planted before sign-in can read what gets typed. Turn that tool off if your browser server has one.
+- **An agent that can inspect the page or its network traffic.** Playwright MCP's `browser_network_request` shows submitted forms, password included. `browser_evaluate` and `browser_run_code_unsafe` can read what gets typed. Block all three in your AI app.
 - **Misuse after sign-in.** Once signed in, the agent can do whatever the account can do. Give it its own account with the fewest permissions it needs.
 - **A compromised browser.** With a cloud browser, credentials are sent to that browser when the form is filled in.
 
