@@ -10,6 +10,12 @@ Authflew is my experimental project to think about it.
 
 ## Usage
 
+Install with uv:
+
+```shell
+uv tool install authflew
+```
+
 ### Manage your passwords
 
 ```bash
